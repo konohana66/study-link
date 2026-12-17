@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="theme-color"
+    content="#6aa9ef"
+  >
+
+  <title>ピク｜StudyLink AI</title>
+
+  <link
+    rel="stylesheet"
+    href="css/piku.css?v=12"
+  >
+</head>
+
+
+<body>
+
+  <main class="piku-app">
+
+
+    <!-- =================================
+         ヘッダー
+    ================================== -->
+
+    <header class="piku-header">
+
+      <a
+        href="index.html"
+        class="back-link"
+        aria-label="ホームへ戻る"
+      >
+        ‹
+      </a>
+
+
+      <div class="piku-title">
+
+        <div class="piku-name">
+          ピク
+        </div>
+
+        <div class="piku-status">
+          <span></span>
+          StudyLink AI
+        </div>
+
+      </div>
+
+
+      <button
+        id="clearChatBtn"
+        class="icon-btn"
+        type="button"
+        title="会話を消す"
+        aria-label="会話を消す"
+      >
+        ↺
+      </button>
+
+    </header>
+
+
+
+    <!-- =================================
+         ピク表示エリア
+         ※LINE風チャットなので
+           大きなピクは表示しない
+    ================================== -->
+
+    <section
+      class="piku-hero"
+      aria-hidden="true"
+    >
+    </section>
+
+
+
+    <!-- =================================
+         チャット
+    ================================== -->
+
+    <section
+      id="chat"
+      class="chat"
+      aria-live="polite"
+      aria-label="ピクとの会話"
+    ></section>
+
+
+
+    <!-- =================================
+         クイック質問
+    ================================== -->
+
+    <div
+      id="quickPrompts"
+      class="quick-prompts"
+    >
+
+      <button
+        type="button"
+        data-prompt="今日の勉強計画を一緒に作って！"
+      >
+        今日の勉強計画
+      </button>
+
+
+      <button
+        type="button"
+        data-prompt="一次方程式をわかりやすく教えて！"
+      >
+        数学を教えて
+      </button>
+
+
+      <button
+        type="button"
+        data-prompt="テスト前に何を勉強したらいい？"
+      >
+        テスト対策
+      </button>
+
+    </div>
+
+
+
+    <!-- =================================
+         メッセージ入力
+    ================================== -->
+
+    <form
+      id="chatForm"
+      class="composer"
+    >
+
+      <label
+        class="sr-only"
+        for="messageInput"
+      >
+        ピクへのメッセージ
+      </label>
+
+
+      <textarea
+        id="messageInput"
+        rows="1"
+        maxlength="2000"
+        placeholder="ピクに質問してみよう…"
+        autocomplete="off"
+      ></textarea>
+
+
+      <button
+        id="sendBtn"
+        class="send-btn"
+        type="submit"
+        aria-label="送信"
+      >
+        ➤
+      </button>
+
+    </form>
+
+
+
+    <!-- =================================
+         注意書き
+    ================================== -->
+
+    <p class="privacy-note">
+      AIの回答は参考情報です。大切なことは先生や保護者などにも確認してね。
+    </p>
+
+
+  </main>
+
+
+  <script src="js/piku.js?v=12"></script>
+
+</body>
+
+</html>

@@ -234,6 +234,15 @@ if (
 
 if (
     subject === "数学" &&
+    unit === "比例・反比例"
+) {
+    location.href =
+        `math-proportion.html?mode=weakness&count=${count}`;
+    return;
+}
+
+if (
+    subject === "数学" &&
     unit === "データの活用"
 ) {
     location.href =
@@ -243,10 +252,19 @@ if (
 
 if (
     subject === "数学" &&
-    unit === "図形"
+    unit === "平面図形"
 ) {
     location.href =
-        `math-shape.html?mode=weakness&count=${count}`;
+        `math-plane.html?mode=weakness&count=${count}`;
+    return;
+}
+
+if (
+    subject === "数学" &&
+    unit === "空間図形"
+) {
+    location.href =
+        `math-space.html?mode=weakness&count=${count}`;
     return;
 }
 

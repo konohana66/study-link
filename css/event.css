@@ -1,0 +1,567 @@
+/* =========================================
+   StudyLink｜イベント
+   event.css
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Noto Sans JP",
+    sans-serif;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(113, 190, 255, 0.14),
+      transparent 35%
+    ),
+    linear-gradient(
+      180deg,
+      #f7fcff 0%,
+      #eef8ff 100%
+    );
+
+  color: #174f82;
+}
+
+
+/* =========================================
+   ページ
+========================================= */
+
+.event-page {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+  padding-bottom: 70px;
+}
+
+
+/* =========================================
+   ヘッダー
+========================================= */
+
+.event-header {
+  display: flex;
+  align-items: center;
+
+  min-height: 110px;
+
+  border-bottom: 1px solid rgba(88, 166, 225, 0.18);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.back-button {
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #d8ebf8;
+
+  color: #559bda;
+  text-decoration: none;
+
+  font-size: 30px;
+  font-weight: 500;
+
+  box-shadow:
+    0 8px 24px rgba(72, 142, 194, 0.08);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.back-button:hover {
+  transform: translateX(-2px);
+
+  box-shadow:
+    0 10px 28px rgba(72, 142, 194, 0.14);
+}
+
+.header-left h1 {
+  margin: 0;
+
+  font-size: 30px;
+  font-weight: 800;
+
+  color: #15548b;
+}
+
+.header-left p {
+  margin: 5px 0 0;
+
+  font-size: 14px;
+  color: #73a3c9;
+}
+
+
+/* =========================================
+   メイン
+========================================= */
+
+.event-main {
+  padding-top: 42px;
+}
+
+
+/* =========================================
+   セクション
+========================================= */
+
+.event-section {
+  margin-bottom: 58px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 20px;
+}
+
+.section-title h2 {
+  margin: 0;
+
+  font-size: 22px;
+  font-weight: 800;
+
+  color: #185b92;
+}
+
+.section-title span {
+  padding: 5px 10px;
+
+  border-radius: 999px;
+
+  background: #e1f2ff;
+  color: #559bd4;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+
+/* =========================================
+   イベントカード
+========================================= */
+
+.event-card {
+  overflow: hidden;
+
+  display: flex;
+
+  border-radius: 26px;
+
+  background: rgba(255, 255, 255, 0.95);
+
+  border: 1px solid #d9edf9;
+
+  box-shadow:
+    0 16px 40px rgba(61, 132, 183, 0.09);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 20px 48px rgba(61, 132, 183, 0.14);
+}
+
+
+/* =========================================
+   イベント画像
+========================================= */
+
+.event-image {
+  width: 36%;
+
+  min-height: 290px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 30% 30%,
+      rgba(255, 255, 255, 0.95),
+      transparent 28%
+    ),
+    linear-gradient(
+      135deg,
+      #dff4ff,
+      #8bc9f4
+    );
+}
+
+.event-image::before,
+.event-image::after {
+  content: "";
+
+  position: absolute;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.event-image::before {
+  width: 220px;
+  height: 220px;
+}
+
+.event-image::after {
+  width: 320px;
+  height: 320px;
+}
+
+.event-image-text {
+  position: relative;
+  z-index: 2;
+
+  color: #ffffff;
+
+  font-size: 34px;
+  font-weight: 900;
+
+  letter-spacing: 0.12em;
+
+  text-shadow:
+    0 3px 12px rgba(26, 103, 157, 0.22);
+}
+
+
+/* =========================================
+   カード内容
+========================================= */
+
+.event-card-content {
+  flex: 1;
+
+  padding: 32px 34px;
+}
+
+.event-status {
+  display: inline-flex;
+
+  padding: 6px 12px;
+
+  border-radius: 999px;
+
+  background: #e3f7ee;
+  color: #35a87c;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.event-status.upcoming {
+  background: #e9f2ff;
+  color: #609bd0;
+}
+
+.event-status.ended {
+  background: #f0f3f5;
+  color: #8b9aa5;
+}
+
+.event-card h3 {
+  margin: 14px 0 9px;
+
+  font-size: 26px;
+  font-weight: 800;
+
+  color: #15548b;
+}
+
+.event-description {
+  margin: 0 0 24px;
+
+  color: #7095b1;
+
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+
+/* =========================================
+   開催期間
+========================================= */
+
+.event-period {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  margin-bottom: 22px;
+}
+
+.event-period span {
+  color: #91aec4;
+
+  font-size: 12px;
+}
+
+.event-period strong {
+  color: #3d739d;
+
+  font-size: 14px;
+}
+
+
+/* =========================================
+   進捗
+========================================= */
+
+.event-progress {
+  margin-bottom: 24px;
+}
+
+.progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 8px;
+}
+
+.progress-header span {
+  font-size: 13px;
+  color: #6f96b1;
+}
+
+.progress-header strong {
+  font-size: 14px;
+  color: #3f91d0;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 10px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background: #e7f3fa;
+}
+
+.progress-value {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      #72b9ed,
+      #4e9edc
+    );
+
+  transition: width 0.5s ease;
+}
+
+
+/* =========================================
+   詳細ボタン
+========================================= */
+
+.event-detail-button {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 14px 18px;
+
+  border: 0;
+  border-radius: 14px;
+
+  background: #edf8ff;
+  color: #3789c6;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.event-detail-button:hover {
+  background: #dff2ff;
+
+  transform: translateX(2px);
+}
+
+.event-detail-button span {
+  font-size: 18px;
+}
+
+
+/* =========================================
+   開催予定・終了イベント
+========================================= */
+
+.upcoming-event,
+.ended-event {
+  opacity: 0.9;
+}
+
+.upcoming-event .event-image {
+  background:
+    linear-gradient(
+      135deg,
+      #eaf6ff,
+      #b8d9ef
+    );
+}
+
+.ended-event .event-image {
+  background:
+    linear-gradient(
+      135deg,
+      #e8eef2,
+      #cbd7de
+    );
+}
+
+.ended-event .event-image-text {
+  color: #8da1ad;
+}
+
+
+/* =========================================
+   スマホ
+========================================= */
+
+@media (max-width: 760px) {
+
+  .event-page {
+    width: min(
+      100% - 20px,
+      600px
+    );
+  }
+
+  .event-header {
+    min-height: 90px;
+  }
+
+  .back-button {
+    width: 50px;
+    height: 50px;
+
+    border-radius: 16px;
+
+    font-size: 26px;
+  }
+
+  .header-left h1 {
+    font-size: 24px;
+  }
+
+  .event-main {
+    padding-top: 28px;
+  }
+
+  .event-section {
+    margin-bottom: 42px;
+  }
+
+  .section-title h2 {
+    font-size: 19px;
+  }
+
+  .event-card {
+    flex-direction: column;
+  }
+
+  .event-image {
+    width: 100%;
+    min-height: 180px;
+  }
+
+  .event-image-text {
+    font-size: 28px;
+  }
+
+  .event-card-content {
+    padding: 24px 22px;
+  }
+
+  .event-card h3 {
+    font-size: 22px;
+  }
+
+  .event-description {
+    font-size: 14px;
+  }
+}
+
+
+/* =========================================
+   小さいスマホ
+========================================= */
+
+@media (max-width: 430px) {
+
+  .event-page {
+    width: calc(100% - 16px);
+  }
+
+  .event-card-content {
+    padding: 20px 18px;
+  }
+
+  .event-image {
+    min-height: 150px;
+  }
+
+  .event-image-text {
+    font-size: 24px;
+  }
+
+  .header-left {
+    gap: 12px;
+  }
+
+  .header-left h1 {
+    font-size: 21px;
+  }
+}

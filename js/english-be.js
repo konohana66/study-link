@@ -582,8 +582,11 @@ function checkAnswer(
 
     score++;
 
-        resultElement.textContent =
-            "⭕ 正解！ +5 XP";
+    // ⭐ XPを5追加
+    earnedXP += 5;
+
+    resultElement.textContent =
+        "⭕ 正解！ +5 XP";
 
         resultElement.style.color =
             "#16a34a";

@@ -8,6 +8,7 @@ const pages = [
     "users",
     "notice",
     "calendar",
+    "events",
     "post",
     "settings"
 ];
@@ -3232,6 +3233,557 @@ window.showPage = function(pageName, button) {
     }
 
 };
+
+
+// =========================================
+// 🎪 イベント管理
+// =========================================
+
+const EVENT_GAS_URL =
+    "https://script.google.com/macros/s/AKfycbzpP1sHtfTw2IRjDy2KlF0gF5UicFROKwPWLWg-Cc0XbYTIX0hOB4MIjcDuhKefyzwe/exec";
+
+
+// =========================================
+// ミッション取得
+// =========================================
+
+function collectEventMissions() {
+
+    const missions = [];
+
+
+    document
+        .querySelectorAll(".event-mission-item")
+        .forEach((mission, index) => {
+
+            const parentList =
+                mission.parentElement;
+
+            const type =
+                parentList &&
+                parentList.id ===
+                    "globalMissionList"
+                    ? "global"
+                    : "individual";
+
+
+            const condition =
+                mission
+                    .querySelector(
+                        ".mission-condition"
+                    )
+                    ?.value || "";
+
+
+            const target =
+                Number(
+                    mission
+                        .querySelector(
+                            ".mission-target"
+                        )
+                        ?.value
+                ) || 0;
+
+
+            const reward =
+                mission
+                    .querySelector(
+                        ".mission-reward"
+                    )
+                    ?.value || "";
+
+
+            const rewardAmount =
+                Number(
+                    mission
+                        .querySelector(
+                            ".mission-reward-amount"
+                        )
+                        ?.value
+                ) || 0;
+
+
+            if (
+                !condition ||
+                target <= 0 ||
+                !reward ||
+                rewardAmount <= 0
+            ) {
+
+                return;
+
+            }
+
+
+            missions.push({
+
+                type:
+                    type,
+
+                condition:
+                    condition,
+
+                target:
+                    target,
+
+                reward:
+                    reward,
+
+                rewardAmount:
+                    rewardAmount
+
+            });
+
+        });
+
+
+    return missions;
+
+}
+
+
+
+
+/* =========================================
+   イベント保存
+========================================= */
+
+const eventSubmit =
+    document.getElementById("saveEventFullBtn");
+
+if (eventSubmit) {
+
+    eventSubmit.onclick = async () => {
+
+        // 二重クリック防止＋保存中表示
+        eventSubmit.disabled = true;
+        eventSubmit.textContent = "⏳ 保存中…";
+
+        try {
+
+            // ================================
+            // 入力内容を取得
+            // ================================
+
+            const name =
+                document.getElementById("eventName")
+                    .value.trim();
+
+            const description =
+                document.getElementById("eventDescription")
+                    .value.trim();
+
+            const startDate =
+                document.getElementById("eventStartDate")
+                    .value;
+
+            const endDate =
+                document.getElementById("eventEndDate")
+                    .value;
+
+            const progress =
+                document.getElementById("eventProgress")
+                    .value || 0;
+
+            const userId =
+                localStorage.getItem("userId");
+
+
+            // ================================
+            // 入力チェック
+            // ================================
+
+            if (!name || !startDate || !endDate) {
+                alert(
+                    "イベント名・開始日・終了日を入力してください！"
+                );
+                return;
+            }
+
+            if (!userId) {
+                alert(
+                    "ユーザー情報を確認できません。"
+                );
+                return;
+            }
+
+            if (startDate > endDate) {
+                alert(
+                    "終了日は開始日以降にしてください！"
+                );
+                return;
+            }
+
+
+            // ================================
+            // ミッション取得・確認
+            // ================================
+
+            const missions = collectEventMissions();
+
+            const missionCount =
+                document.querySelectorAll(
+                    ".event-mission-item"
+                ).length;
+
+            if (missions.length !== missionCount) {
+                alert(
+                    "ミッションの条件・達成数・報酬をすべて入力してください。"
+                );
+                return;
+            }
+
+
+            // ================================
+            // ① イベントを保存
+            // ================================
+
+            const eventParams = new URLSearchParams({
+                type: "saveEvent",
+                userId: userId,
+                name: name,
+                description: description,
+                startDate: startDate,
+                endDate: endDate,
+                progress: String(progress)
+            });
+
+            const eventResponse = await fetch(
+                EVENT_GAS_URL + "?" + eventParams.toString()
+            );
+
+            const eventResult =
+                await eventResponse.json();
+
+            console.log(
+                "イベント保存結果:",
+                eventResult
+            );
+
+            if (eventResult.result !== "success") {
+                throw new Error(
+                    eventResult.message ||
+                    "イベント保存に失敗しました。"
+                );
+            }
+
+            const eventId =
+                eventResult.event &&
+                eventResult.event.id;
+
+            if (!eventId) {
+                throw new Error(
+                    "イベントIDを取得できませんでした。"
+                );
+            }
+
+
+            // ================================
+            // ② ミッションを保存
+            // ================================
+
+            if (missions.length > 0) {
+
+                const missionParams =
+                    new URLSearchParams({
+                        type: "saveMissions",
+                        userId: userId,
+                        eventId: String(eventId),
+                        missions: JSON.stringify(missions)
+                    });
+
+                const missionResponse = await fetch(
+                    EVENT_GAS_URL + "?" +
+                    missionParams.toString()
+                );
+
+                const missionResult =
+                    await missionResponse.json();
+
+                console.log(
+                    "ミッション保存結果:",
+                    missionResult
+                );
+
+                if (missionResult.result !== "success") {
+                    throw new Error(
+                        missionResult.message ||
+                        "ミッションの保存に失敗しました。"
+                    );
+                }
+            }
+
+
+            // ================================
+            // ③ 保存完了
+            // ================================
+
+            alert(
+                missions.length > 0
+                    ? `イベントとミッション${missions.length}件を保存しました！🎉`
+                    : "イベントを保存しました！🎉"
+            );
+
+
+            // ================================
+            // ④ 入力欄をリセット
+            // ================================
+
+            document.getElementById("eventName").value = "";
+            document.getElementById("eventDescription").value = "";
+            document.getElementById("eventStartDate").value = "";
+            document.getElementById("eventEndDate").value = "";
+            document.getElementById("eventProgress").value = "0";
+
+            // ミッション欄を空にする
+            document
+                .querySelectorAll(".event-mission-item")
+                .forEach(mission => mission.remove());
+
+            // イベント一覧を更新
+            if (typeof loadAdminEvents === "function") {
+                await loadAdminEvents();
+            }
+
+        } catch (error) {
+
+            console.error(
+                "イベント保存エラー:",
+                error
+            );
+
+            alert(
+                error.message ||
+                "イベントの保存に失敗しました。"
+            );
+
+        } finally {
+
+            // 成功・失敗・入力エラーのいずれでも元に戻す
+            eventSubmit.disabled = false;
+            eventSubmit.textContent =
+                "💾 イベントを保存";
+
+        }
+
+    };
+
+}
+
+
+/* =========================================
+   🎪 イベント管理｜ミッション作成
+========================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const globalMissionList =
+        document.getElementById("globalMissionList");
+
+    const individualMissionList =
+        document.getElementById("individualMissionList");
+
+    const addGlobalMissionBtn =
+        document.getElementById("addGlobalMissionBtn");
+
+    const addIndividualMissionBtn =
+        document.getElementById("addIndividualMissionBtn");
+
+
+    /* =========================================
+       ミッション作成
+    ========================================= */
+
+    function createMission(type) {
+
+        const mission =
+            document.createElement("div");
+
+        mission.className = "event-mission-item";
+
+        mission.innerHTML = `
+
+            <div class="mission-header">
+
+                <strong>
+                    ${
+                        type === "global"
+                            ? "🌎 全員ミッション"
+                            : "👤 個別ミッション"
+                    }
+                </strong>
+
+                <button
+                    type="button"
+                    class="post-reset-btn mission-delete-btn">
+                    🗑️ 削除
+                </button>
+
+            </div>
+
+
+            <label>
+                🎯 条件
+            </label>
+
+            <select class="mission-condition">
+
+                <option value="study_time">
+                    ⏱️ 勉強時間
+                </option>
+
+                <option value="login_days">
+                    📅 ログイン日数
+                </option>
+
+                <option value="xp">
+                    ⭐ XP獲得
+                </option>
+
+                <option value="coin">
+                    🪙 Coin獲得
+                </option>
+
+                <option value="study_count">
+                    📚 勉強回数
+                </option>
+
+                <option value="post_count">
+                    📝 投稿回数
+                </option>
+
+            </select>
+
+
+            <label>
+                📊 達成条件
+            </label>
+
+            <input
+                type="number"
+                class="mission-target"
+                min="1"
+                value="100"
+                placeholder="必要な数値">
+
+
+            <label>
+                🎁 報酬
+            </label>
+
+            <select class="mission-reward">
+
+                <option value="coin">
+                    🪙 Coin
+                </option>
+
+                <option value="ticket">
+                    🎟️ 抽選券
+                </option>
+
+                <option value="background">
+                    🎨 限定背景
+                </option>
+
+                <option value="frame">
+                    🖼️ 限定フレーム
+                </option>
+
+                <option value="icon">
+                    👤 限定アイコン
+                </option>
+
+                <option value="title">
+                    🏷️ 限定称号
+                </option>
+
+            </select>
+
+
+            <label>
+                🔢 報酬数量
+            </label>
+
+            <input
+                type="number"
+                class="mission-reward-amount"
+                min="1"
+                value="100"
+                placeholder="報酬数量">
+
+        `;
+
+
+        /* 削除 */
+
+        const deleteBtn =
+            mission.querySelector(
+                ".mission-delete-btn"
+            );
+
+        deleteBtn.addEventListener(
+            "click",
+            () => {
+
+                mission.remove();
+
+            }
+        );
+
+
+        if (type === "global") {
+
+            globalMissionList.appendChild(
+                mission
+            );
+
+        } else {
+
+            individualMissionList.appendChild(
+                mission
+            );
+
+        }
+
+    }
+
+
+    /* =========================================
+       全員ミッション追加
+    ========================================= */
+
+    if (addGlobalMissionBtn) {
+
+        addGlobalMissionBtn.addEventListener(
+            "click",
+            () => {
+
+                createMission("global");
+
+            }
+        );
+
+    }
+
+
+    /* =========================================
+       個別ミッション追加
+    ========================================= */
+
+    if (addIndividualMissionBtn) {
+
+        addIndividualMissionBtn.addEventListener(
+            "click",
+            () => {
+
+                createMission("individual");
+
+            }
+        );
+
+    }
+
+});
 
 
 // HTML onclick用

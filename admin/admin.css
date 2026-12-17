@@ -520,3 +520,77 @@ textarea{
     }
 
 }
+
+/* =========================================
+   🎪 イベント管理｜ミッション
+========================================= */
+
+.event-mission-item {
+    padding: 16px;
+    margin: 12px 0;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+}
+
+.event-mission-item label {
+    display: block;
+    font-size: 14px;
+    margin: 10px 0 5px;
+}
+
+.event-mission-item input,
+.event-mission-item select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 10px;
+    font-size: 14px;
+}
+
+.mission-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.mission-header button {
+    font-size: 12px;
+    padding: 6px 10px;
+}
+
+/* =========================================
+   🎪 イベント管理｜ミッション文字サイズ調整
+========================================= */
+
+#eventsPage .card h2 {
+    font-size: 22px !important;
+}
+
+#eventsPage .card p {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    color: #555 !important;
+}
+
+#eventsPage .event-mission-item {
+    padding: 16px !important;
+    margin: 12px 0 !important;
+}
+
+#eventsPage .event-mission-item label {
+    font-size: 14px !important;
+}
+
+#eventsPage .event-mission-item input,
+#eventsPage .event-mission-item select {
+    font-size: 14px !important;
+}
+
+#eventsPage .mission-header {
+    font-size: 15px !important;
+}
+
+#eventsPage .mission-header button {
+    font-size: 12px !important;
+}

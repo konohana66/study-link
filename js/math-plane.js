@@ -1,6 +1,6 @@
 // ====================
 // Study Link
-// 図形
+// 平面図形
 // ====================
 
 const GAS_URL =
@@ -155,7 +155,7 @@ function createQuiz(count) {
 
 
         const data =
-            weaknesses?.["数学"]?.["図形"];
+            weaknesses?.["数学"]?.["平面図形"];
 
 
         if (
@@ -218,7 +218,7 @@ function createQuiz(count) {
                     "数学",
 
                 unit:
-                    "図形",
+                    "平面図形",
 
                 question:
                     q.question,
@@ -259,277 +259,304 @@ function createNormalQuiz(count) {
 
     const quiz = [];
 
-    const used =
-        new Set();
+    while (quiz.length < count) {
 
-
-    while (
-        quiz.length < count
-    ) {
-
-        const type =
-            randomInt(1, 6);
-
+        const type = randomInt(1, 20);
 
         let question;
         let answer;
 
 
-        // ====================
         // ① 対頂角
-        // ====================
-
         if (type === 1) {
 
-            const angle =
-                randomInt(
-                    20,
-                    160
-                );
-
+            const angle = randomInt(20, 160);
 
             question =
                 `2本の直線が交わっています。ある角が${angle}°のとき、その対頂角は何°？`;
 
-
-            answer =
-                angle;
+            answer = angle;
 
         }
 
 
-        // ====================
         // ② 直線上の角
-        // ====================
-
         else if (type === 2) {
 
-            const angle =
-                randomInt(
-                    20,
-                    160
-                );
-
+            const angle = randomInt(20, 160);
 
             question =
                 `一直線上にある2つの角のうち、1つが${angle}°です。もう1つの角は何°？`;
 
-
-            answer =
-                180 - angle;
+            answer = 180 - angle;
 
         }
 
 
-        // ====================
         // ③ 三角形の内角
-        // ====================
-
         else if (type === 3) {
 
-            const a =
-                randomInt(
-                    20,
-                    100
-                );
+            const a = randomInt(20, 100);
+            const b = randomInt(20, 100);
+            const c = 180 - a - b;
 
-
-            const b =
-                randomInt(
-                    20,
-                    100
-                );
-
-
-            const c =
-                180 - a - b;
-
-
-            if (c <= 0) {
-
-                continue;
-
-            }
-
+            if (c <= 0) continue;
 
             question =
                 `三角形の2つの角が${a}°と${b}°です。残りの角は何°？`;
 
-
-            answer =
-                c;
+            answer = c;
 
         }
 
 
-        // ====================
         // ④ 四角形の内角
-        // ====================
-
         else if (type === 4) {
 
-            const a =
-                randomInt(
-                    60,
-                    120
-                );
+            const a = randomInt(60, 120);
+            const b = randomInt(60, 120);
+            const c = randomInt(60, 120);
+            const d = 360 - a - b - c;
 
-
-            const b =
-                randomInt(
-                    60,
-                    120
-                );
-
-
-            const c =
-                randomInt(
-                    60,
-                    120
-                );
-
-
-            const d =
-                360 -
-                a -
-                b -
-                c;
-
-
-            if (
-                d <= 0 ||
-                d >= 180
-            ) {
-
-                continue;
-
-            }
-
+            if (d <= 0 || d >= 180) continue;
 
             question =
                 `四角形の3つの角が${a}°、${b}°、${c}°です。残りの角は何°？`;
 
-
-            answer =
-                d;
+            answer = d;
 
         }
 
 
-        // ====================
         // ⑤ 正三角形
-        // ====================
-
         else if (type === 5) {
 
             question =
                 "正三角形の1つの内角は何°？";
 
-
-            answer =
-                60;
+            answer = 60;
 
         }
 
 
-        // ====================
         // ⑥ 二等辺三角形
-        // ====================
+        else if (type === 6) {
 
-        else {
+            const baseAngle = randomInt(20, 80);
+            const topAngle = 180 - baseAngle * 2;
 
-            const baseAngle =
-                randomInt(
-                    20,
-                    80
-                );
-
-
-            const topAngle =
-                180 -
-                baseAngle * 2;
-
-
-            if (
-                topAngle <= 0
-            ) {
-
-                continue;
-
-            }
-
+            if (topAngle <= 0) continue;
 
             question =
                 `二等辺三角形の底角が${baseAngle}°です。頂角は何°？`;
 
+            answer = topAngle;
+
+        }
+
+
+        // ⑦ 三角形の外角
+        else if (type === 7) {
+
+            const a = randomInt(20, 80);
+            const b = randomInt(20, 80);
+
+            question =
+                `三角形の2つの内角が${a}°と${b}°です。これらと隣り合わない外角は何°？`;
+
+            answer = a + b;
+
+        }
+
+
+        // ⑧ 五角形の内角の和
+        else if (type === 8) {
+
+            question =
+                "五角形の内角の和は何°？";
+
+            answer = 540;
+
+        }
+
+
+        // ⑨ 六角形の内角の和
+        else if (type === 9) {
+
+            question =
+                "六角形の内角の和は何°？";
+
+            answer = 720;
+
+        }
+
+
+        // ⑩ 正方形の内角
+        else if (type === 10) {
+
+            question =
+                "正方形の1つの内角は何°？";
+
+            answer = 90;
+
+        }
+
+
+        // ⑪ 長方形の内角
+        else if (type === 11) {
+
+            question =
+                "長方形の1つの内角は何°？";
+
+            answer = 90;
+
+        }
+
+
+        // ⑫ 正五角形の1つの内角
+        else if (type === 12) {
+
+            question =
+                "正五角形の1つの内角は何°？";
+
+            answer = 108;
+
+        }
+
+
+        // ⑬ 正六角形の1つの内角
+        else if (type === 13) {
+
+            question =
+                "正六角形の1つの内角は何°？";
+
+            answer = 120;
+
+        }
+
+
+        // ⑭ 正五角形の外角
+        else if (type === 14) {
+
+            question =
+                "正五角形の1つの外角は何°？";
+
+            answer = 72;
+
+        }
+
+
+        // ⑮ 正六角形の外角
+        else if (type === 15) {
+
+            question =
+                "正六角形の1つの外角は何°？";
+
+            answer = 60;
+
+        }
+
+
+        // ⑯ 多角形の内角の和
+        else if (type === 16) {
+
+            const n = randomInt(3, 10);
+
+            question =
+                `${n}角形の内角の和は何°？`;
 
             answer =
-                topAngle;
+                (n - 2) * 180;
+
+        }
+
+
+        // ⑰ 正多角形の外角
+        else if (type === 17) {
+
+            const n = randomInt(3, 12);
+
+            question =
+                `正${n}角形の1つの外角は何°？`;
+
+            answer =
+                360 / n;
+
+            if (!Number.isInteger(answer)) continue;
+
+        }
+
+
+        // ⑱ 正多角形の内角
+        else if (type === 18) {
+
+            const n = randomInt(3, 12);
+
+            const exterior = 360 / n;
+
+            if (!Number.isInteger(exterior)) continue;
+
+            question =
+                `正${n}角形の1つの内角は何°？`;
+
+            answer =
+                180 - exterior;
+
+        }
+
+
+        // ⑲ 平行線と角
+        else if (type === 19) {
+
+            const angle = randomInt(20, 160);
+
+            question =
+                `平行な2直線を1本の直線が横切っています。ある角が${angle}°のとき、錯角は何°？`;
+
+            answer = angle;
+
+        }
+
+
+        // ⑳ 円の中心角
+        else {
+
+            const angle = randomInt(20, 160);
+
+            question =
+                `円周角が${angle}°のとき、それに対する中心角は何°？`;
+
+            answer = angle * 2;
+
+            if (answer >= 360) continue;
 
         }
 
 
         // ====================
-        // 重複防止
-        // ====================
-
-        const key =
-            `${question}|${answer}`;
-
-
-        if (
-            used.has(key)
-        ) {
-
-            continue;
-
-        }
-
-
-        used.add(key);
-
-
-        // ====================
-        // 4択作成
+        // 4択
         // ====================
 
         const choices = [
             String(answer)
         ];
 
-
-        while (
-            choices.length < 4
-        ) {
+        while (choices.length < 4) {
 
             let wrong =
                 answer +
-                randomInt(
-                    -20,
-                    20
-                );
-
-
-            wrong =
-                Math.round(
-                    wrong
-                );
-
+                randomInt(-30, 30);
 
             if (
                 wrong <= 0 ||
                 wrong === answer
             ) {
-
                 continue;
-
             }
 
-
             if (
-                !choices.includes(
-                    String(wrong)
-                )
+                Number.isInteger(wrong) &&
+                !choices.includes(String(wrong))
             ) {
 
                 choices.push(
@@ -546,21 +573,24 @@ function createNormalQuiz(count) {
         // ====================
 
         choices.sort(
-            () =>
-                Math.random() - 0.5
+            () => Math.random() - 0.5
         );
 
+
+        // ====================
+        // 問題追加
+        // ====================
 
         quiz.push({
 
             id:
-                `math-shape-${quiz.length + 1}`,
+                `math-plane-${quiz.length + 1}-${Date.now()}-${Math.random()}`,
 
             subject:
                 "数学",
 
             unit:
-                "図形",
+                "平面図形",
 
             question:
                 question,
@@ -576,7 +606,6 @@ function createNormalQuiz(count) {
         });
 
     }
-
 
     return quiz;
 }
@@ -716,10 +745,10 @@ function updateWeakness(correct) {
 
 
     if (
-        !weaknesses["数学"]["図形"]
+        !weaknesses["数学"]["平面図形"]
     ) {
 
-        weaknesses["数学"]["図形"] = {
+        weaknesses["数学"]["平面図形"] = {
 
             wrong: 0,
 
@@ -735,7 +764,7 @@ function updateWeakness(correct) {
 
 
     const data =
-        weaknesses["数学"]["図形"];
+        weaknesses["数学"]["平面図形"];
 
 
     if (!data.questions) {
@@ -905,7 +934,7 @@ function saveQuestionResult(
                         "数学",
 
                     unit:
-                        "図形",
+                        "平面図形",
 
                     question:
                         q.question,
@@ -1219,7 +1248,7 @@ async function finishQuiz() {
                                 "数学",
 
                             unit:
-                                "図形",
+                                "平面図形",
 
                             minutes:
                                 studyMinutes

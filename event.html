@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>StudyLink｜イベント</title>
+
+  <link rel="stylesheet" href="css/event.css">
+</head>
+
+<body>
+
+  <div class="event-page">
+
+    <!-- ヘッダー -->
+    <header class="event-header">
+
+      <div class="header-left">
+        <a href="index.html" class="back-button">
+          ←
+        </a>
+
+        <div>
+          <h1>イベント</h1>
+          <p>StudyLinkのイベント</p>
+        </div>
+      </div>
+
+    </header>
+
+
+    <!-- メイン -->
+    <main class="event-main">
+
+      <!-- 開催中 -->
+      <section class="event-section">
+
+        <div class="section-title">
+          <h2>開催中のイベント</h2>
+          <span>NOW</span>
+        </div>
+
+
+        <!-- イベントカード -->
+        <article
+          class="event-card active-event"
+          data-event-id="autumn-2026"
+        >
+
+          <div class="event-image">
+            <div class="event-image-text">
+              AUTUMN
+            </div>
+          </div>
+
+
+          <div class="event-card-content">
+
+            <div class="event-status">
+              開催中
+            </div>
+
+            <h3>
+              StudyLink 秋イベント
+            </h3>
+
+            <p class="event-description">
+              みんなで勉強してイベントを進めよう！
+            </p>
+
+
+            <div class="event-period">
+              <span>開催期間</span>
+              <strong>
+                2026/10/01 ～ 2026/10/31
+              </strong>
+            </div>
+
+
+            <!-- 進捗 -->
+            <div class="event-progress">
+
+              <div class="progress-header">
+                <span>全体進捗</span>
+                <strong>32%</strong>
+              </div>
+
+              <div class="progress-bar">
+                <div
+                  class="progress-value"
+                  style="width: 32%;"
+                ></div>
+              </div>
+
+            </div>
+
+
+            <button
+              class="event-detail-button"
+              type="button"
+            >
+              イベントを見る
+              <span>→</span>
+            </button>
+
+          </div>
+
+        </article>
+
+      </section>
+
+
+      <!-- 開催予定 -->
+      <section class="event-section">
+
+        <div class="section-title">
+          <h2>開催予定</h2>
+          <span>COMING</span>
+        </div>
+
+
+        <article class="event-card upcoming-event">
+
+          <div class="event-image">
+            <div class="event-image-text">
+              WINTER
+            </div>
+          </div>
+
+
+          <div class="event-card-content">
+
+            <div class="event-status upcoming">
+              開催予定
+            </div>
+
+            <h3>
+              StudyLink 冬イベント
+            </h3>
+
+            <p class="event-description">
+              もうすぐ開催されるイベントです。
+            </p>
+
+            <div class="event-period">
+              <span>開催期間</span>
+              <strong>
+                2026/12/01 ～ 2026/12/31
+              </strong>
+            </div>
+
+          </div>
+
+        </article>
+
+      </section>
+
+
+      <!-- 過去のイベント -->
+      <section class="event-section">
+
+        <div class="section-title">
+          <h2>過去のイベント</h2>
+          <span>ARCHIVE</span>
+        </div>
+
+
+        <article class="event-card ended-event">
+
+          <div class="event-image">
+            <div class="event-image-text">
+              SUMMER
+            </div>
+          </div>
+
+
+          <div class="event-card-content">
+
+            <div class="event-status ended">
+              終了
+            </div>
+
+            <h3>
+              StudyLink 夏イベント
+            </h3>
+
+            <p class="event-description">
+              開催期間が終了したイベントです。
+            </p>
+
+            <div class="event-period">
+              <span>開催期間</span>
+              <strong>
+                2026/08/01 ～ 2026/08/31
+              </strong>
+            </div>
+
+          </div>
+
+        </article>
+
+      </section>
+
+    </main>
+
+  </div>
+
+
+  <script src="js/event.js"></script>
+
+</body>
+</html>

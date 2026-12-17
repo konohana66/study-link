@@ -76,6 +76,10 @@ fetch(
             📅 カレンダー
         </button>
 
+        <button class="menu-btn" onclick="showPage('events', this)">
+            🎪 イベント管理
+        </button>
+
         <button class="menu-btn" onclick="showPage('post', this)">
             📝 投稿管理
         </button>
@@ -586,6 +590,154 @@ id="calendarSubmit">
 <div id="calendarList">
 読み込み中...
 </div>
+
+</section>
+
+<!-- 🎪 イベント管理 -->
+<section id="eventsPage" class="page" style="display:none;">
+
+    <h1>🎪 イベント管理</h1>
+
+    <!-- イベント基本情報 -->
+    <div class="card">
+
+        <h2>📋 イベント基本情報</h2>
+
+        <input
+            type="hidden"
+            id="eventId"
+        >
+
+        <label>
+            🏷️ イベント名
+        </label>
+
+        <input
+            type="text"
+            id="eventName"
+            placeholder="例：StudyLink 秋イベント"
+        >
+
+        <label>
+            📝 説明
+        </label>
+
+        <textarea
+            id="eventDescription"
+            placeholder="イベントの説明を書いてください"
+        ></textarea>
+
+        <label>
+            📅 開始日
+        </label>
+
+        <input
+            type="date"
+            id="eventStartDate"
+        >
+
+        <label>
+            📅 終了日
+        </label>
+
+        <input
+            type="date"
+            id="eventEndDate"
+        >
+
+        <label>
+            📊 初期進捗
+        </label>
+
+        <input
+            type="number"
+            id="eventProgress"
+            min="0"
+            max="100"
+            value="0"
+            placeholder="0～100"
+        >
+
+    </div>
+
+
+    <!-- 全員ミッション -->
+    <div class="card">
+
+        <h2>🌎 全員でやるミッション</h2>
+
+        <p>
+            全ユーザーの合計値で進行するミッションです。
+            達成した段階ごとに報酬を設定できます。
+        </p>
+
+        <div id="globalMissionList">
+            <!-- ミッションがここに追加される -->
+        </div>
+
+        <button
+            type="button"
+            class="save-btn"
+            id="addGlobalMissionBtn">
+            ＋ 全員ミッションを追加
+        </button>
+
+    </div>
+
+
+    <!-- 個別ミッション -->
+    <div class="card">
+
+        <h2>👤 個別ミッション</h2>
+
+        <p>
+            ユーザー1人ずつの達成状況で判定するミッションです。
+        </p>
+
+        <div id="individualMissionList">
+            <!-- ミッションがここに追加される -->
+        </div>
+
+        <button
+            type="button"
+            class="save-btn"
+            id="addIndividualMissionBtn">
+            ＋ 個別ミッションを追加
+        </button>
+
+    </div>
+
+
+    <!-- 保存 -->
+    <div class="card">
+
+        <button
+            type="button"
+            class="save-btn"
+            id="saveEventFullBtn">
+            💾 イベントを保存
+        </button>
+
+        <button
+            type="button"
+            class="post-reset-btn"
+            id="clearEventFormBtn">
+            🆕 新しいイベント
+        </button>
+
+    </div>
+
+
+    <!-- 登録済みイベント -->
+    <div class="card">
+
+        <h2>📜 登録済みイベント</h2>
+
+        <div id="adminEventList">
+            イベントを読み込み中...
+        </div>
+
+    </div>
 
 </section>
 

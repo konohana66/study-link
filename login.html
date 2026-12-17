@@ -2,101 +2,685 @@
 <html lang="ja">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
     <title>Study Link ログイン</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        /* ====================
+           全体
+        ==================== */
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            color: #172033;
+
+            background:
+                radial-gradient(
+                    circle at 0% 0%,
+                    #dbeafe 0%,
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at 100% 100%,
+                    #e0e7ff 0%,
+                    transparent 35%
+                ),
+                #f7faff;
+        }
+
+
+        /* ====================
+           レイアウト
+        ==================== */
+
+        .login-page {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 90px;
+
+            padding: 50px;
+
+        }
+
+
+        /* ====================
+           左側
+        ==================== */
+
+        .brand-area {
+
+            width: 420px;
+
+            text-align: center;
+
+        }
+
+
+        .brand-logo {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .brand-logo img {
+
+            width: 92px;
+
+            height: 92px;
+
+            object-fit: contain;
+
+            display: block;
+
+        }
+
+
+        .brand-title {
+
+            margin: 0;
+
+            font-size: 42px;
+
+            font-weight: 800;
+
+            letter-spacing: -0.04em;
+
+            color: #102a56;
+
+        }
+
+
+        .brand-subtitle {
+
+            margin: 18px 0 0;
+
+            font-size: 18px;
+
+            color: #52627a;
+
+            letter-spacing: 0.05em;
+
+        }
+
+
+        /* ====================
+           右側カード
+        ==================== */
+
+        .card {
+
+            width: 520px;
+
+            padding: 42px;
+
+            background: rgba(
+                255,
+                255,
+                255,
+                0.94
+            );
+
+            border: 1px solid #e3e9f2;
+
+            border-radius: 26px;
+
+            box-shadow:
+                0 20px 60px
+                rgba(
+                    31,
+                    64,
+                    120,
+                    0.12
+                );
+
+        }
+
+
+        /* ====================
+           見出し
+        ==================== */
+
+        .card h2 {
+
+            margin: 0;
+
+            font-size: 28px;
+
+            font-weight: 800;
+
+            color: #172033;
+
+        }
+
+
+        .description {
+
+            margin: 12px 0 28px;
+
+            color: #7b879b;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+        }
+
+
+        /* ====================
+           入力欄
+        ==================== */
+
+        .input-group {
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .input-label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            color: #374151;
+
+        }
+
+
+        input {
+
+            width: 100%;
+
+            height: 56px;
+
+            padding: 0 17px;
+
+            border: 1px solid #d9e2ef;
+
+            border-radius: 15px;
+
+            background: #f8fbff;
+
+            color: #172033;
+
+            font-size: 16px;
+
+            outline: none;
+
+            transition:
+                border-color 0.2s,
+                box-shadow 0.2s,
+                background 0.2s;
+
+        }
+
+
+        input:focus {
+
+            border-color: #3b82f6;
+
+            background: white;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(
+                    59,
+                    130,
+                    246,
+                    0.12
+                );
+
+        }
+
+
+        /* ====================
+           メインボタン
+        ==================== */
+
+        .main-button {
+
+            width: 100%;
+
+            height: 56px;
+
+            margin-top: 4px;
+
+            border: none;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #4f8cff
+                );
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: 750;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 10px 25px
+                rgba(
+                    37,
+                    99,
+                    235,
+                    0.22
+                );
+
+            transition:
+                transform 0.15s,
+                box-shadow 0.15s;
+
+        }
+
+
+        .main-button:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 13px 30px
+                rgba(
+                    37,
+                    99,
+                    235,
+                    0.28
+                );
+
+        }
+
+
+        .main-button:active {
+
+            transform: translateY(0);
+
+        }
+
+
+        /* ====================
+           登録・ログイン切替
+        ==================== */
+
+        .switch-button {
+
+            width: 100%;
+
+            margin-top: 18px;
+
+            padding: 8px;
+
+            border: none;
+
+            background: transparent;
+
+            color: #4775bd;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+        }
+
+
+        .switch-button:hover {
+
+            color: #2563eb;
+
+        }
+
+
+        /* ====================
+           スマホ
+        ==================== */
+
+        @media (max-width: 900px) {
+
+            .login-page {
+
+                flex-direction: column;
+
+                gap: 30px;
+
+                padding: 35px 20px;
+
+            }
+
+
+            .brand-area {
+
+                width: 100%;
+
+            }
+
+
+            .brand-logo img {
+
+                width: 72px;
+
+                height: 72px;
+
+            }
+
+
+            .brand-title {
+
+                font-size: 32px;
+
+            }
+
+
+            .brand-subtitle {
+
+                margin-top: 10px;
+
+                font-size: 15px;
+
+            }
+
+
+            .card {
+
+                width: 100%;
+
+                max-width: 520px;
+
+                padding: 30px 24px;
+
+            }
+
+        }
+
+
+        @media (max-width: 480px) {
+
+            .login-page {
+
+                padding: 25px 15px;
+
+            }
+
+
+            .brand-title {
+
+                font-size: 28px;
+
+            }
+
+
+            .card {
+
+                padding: 25px 20px;
+
+                border-radius: 20px;
+
+            }
+
+        }
+
+    </style>
+
 </head>
+
 
 <body>
 
-<div class="container">
+
+<div class="login-page">
+
+
+    <!-- ====================
+         左：Study Link
+    ==================== -->
+
+    <div class="brand-area">
+
+        <div class="brand-logo">
+
+            <img
+                src="images/icon-192.png"
+                alt="Study Link">
+
+        </div>
+
+
+        <h1 class="brand-title">
+            Study Link
+        </h1>
+
+
+        <p class="brand-subtitle">
+            勉強を、もっと楽しく。
+        </p>
+
+    </div>
+
+
+
+    <!-- ====================
+         右：ログイン・登録
+    ==================== -->
 
     <div class="card">
 
-        <h1>📚 Study Link</h1>
 
-        <!-- ======================
+        <!-- ====================
              初回登録
-        ======================= -->
+        ==================== -->
 
         <div id="registerArea">
 
-            <h2>🆕 初回登録</h2>
+            <h2>
+                はじめよう
+            </h2>
 
-            <p>Study Linkをはじめて利用する方</p>
 
-            <input
-                type="text"
-                id="registerName"
-                placeholder="名前">
+            <p class="description">
+                Study Linkをはじめて利用する方はこちらから登録してください。
+            </p>
 
-            <br><br>
 
-            <input
-                type="password"
-                id="registerPassword"
-                placeholder="パスワード">
+            <div class="input-group">
 
-            <br><br>
+                <label
+                    class="input-label"
+                    for="registerName">
 
-            <input
-                type="password"
-                id="registerPasswordConfirm"
-                placeholder="パスワード（確認）">
+                    名前
 
-            <br><br>
+                </label>
 
-            <button id="registerBtn">
+
+                <input
+                    type="text"
+                    id="registerName"
+                    placeholder="名前を入力">
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label
+                    class="input-label"
+                    for="registerPassword">
+
+                    パスワード
+
+                </label>
+
+
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="パスワードを入力">
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label
+                    class="input-label"
+                    for="registerPasswordConfirm">
+
+                    パスワード（確認）
+
+                </label>
+
+
+                <input
+                    type="password"
+                    id="registerPasswordConfirm"
+                    placeholder="もう一度入力">
+
+            </div>
+
+
+            <button
+                id="registerBtn"
+                class="main-button">
+
                 🆕 登録する
+
             </button>
 
-            <br><br>
 
-            <button id="showLoginBtn">
-                🔑 登録済みの方はこちら
+            <button
+                id="showLoginBtn"
+                class="switch-button">
+
+                すでに登録済みの方はこちら →
+
             </button>
 
         </div>
 
 
-        <!-- ======================
+
+        <!-- ====================
              ログイン
-        ======================= -->
+        ==================== -->
 
-        <div id="loginArea" style="display:none;">
+        <div
+            id="loginArea"
+            style="display: none;">
 
-            <h2>🔑 ログイン</h2>
+            <h2>
+                おかえりなさい
+            </h2>
 
-            <p>登録した名前とパスワードを入力してください</p>
 
-            <input
-                type="text"
-                id="loginName"
-                placeholder="名前">
+            <p class="description">
+                登録した名前とパスワードでログインしてください。
+            </p>
 
-            <br><br>
 
-            <input
-                type="password"
-                id="loginPassword"
-                placeholder="パスワード">
+            <div class="input-group">
 
-            <br><br>
+                <label
+                    class="input-label"
+                    for="loginName">
 
-            <button id="loginBtn">
+                    名前
+
+                </label>
+
+
+                <input
+                    type="text"
+                    id="loginName"
+                    placeholder="名前を入力">
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label
+                    class="input-label"
+                    for="loginPassword">
+
+                    パスワード
+
+                </label>
+
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="パスワードを入力">
+
+            </div>
+
+
+            <button
+                id="loginBtn"
+                class="main-button">
+
                 🔑 ログイン
+
             </button>
 
-            <br><br>
 
-            <button id="showRegisterBtn">
-                🆕 新規登録はこちら
+            <button
+                id="showRegisterBtn"
+                class="switch-button">
+
+                ← 新規登録はこちら
+
             </button>
 
         </div>
+
 
     </div>
 
@@ -106,4 +690,5 @@
 <script src="js/login.js"></script>
 
 </body>
+
 </html>

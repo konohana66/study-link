@@ -296,7 +296,7 @@ async function loadTodaySchedule() {
         if (todayEvents.length === 0) {
 
             schedule.innerHTML =
-                "<p>今日は予定はありません😊</p>";
+                "<p>今日は予定はありません</p>";
 
             return;
 
@@ -462,7 +462,7 @@ async function loadGifts() {
         ) {
 
             giftList.innerHTML =
-                "<p>🎁 プレゼントはありません。</p>";
+                "<p>🎁 プレゼントはありません</p>";
 
             return;
 
